@@ -38,6 +38,7 @@ const books = [
     author: 'Paulo Coelho',
     isbn: '9780061122415',
     publishedYear: 1988,
+    totalCopies: 5,
     genre: 'Fiction',
   },
   {
@@ -45,6 +46,7 @@ const books = [
     author: 'George Orwell',
     isbn: '9780451524935',
     publishedYear: 1949,
+    totalCopies: 5,
     genre: 'Fiction',
   },
   {
@@ -52,6 +54,7 @@ const books = [
     author: 'Patrick Rothfuss',
     isbn: '9780756404741',
     publishedYear: 2007,
+    totalCopies: 5,
     genre: 'Fiction',
   },
   {
@@ -59,6 +62,7 @@ const books = [
     author: 'Frank Herbert',
     isbn: '9780441172719',
     publishedYear: 1965,
+    totalCopies: 5,
     genre: 'Fiction',
   },
   {
@@ -66,6 +70,7 @@ const books = [
     author: 'Hermann Hesse',
     isbn: '9780553208849',
     publishedYear: 1922,
+    totalCopies: 5,
     genre: 'Philosophy',
   },
   {
@@ -73,6 +78,7 @@ const books = [
     author: 'Marcus Aurelius',
     isbn: '9780812968255',
     publishedYear: 180,
+    totalCopies: 5,
     genre: 'Philosophy',
   },
   {
@@ -80,6 +86,7 @@ const books = [
     author: 'Plato',
     isbn: '9780140449143',
     publishedYear: -375,
+    totalCopies: 5,
     genre: 'Philosophy',
   },
   {
@@ -87,6 +94,7 @@ const books = [
     author: 'Three Initiates',
     isbn: '9781585420590',
     publishedYear: 1908,
+    totalCopies: 5,
     genre: 'Philosophy',
   },
   {
@@ -94,6 +102,7 @@ const books = [
     author: 'Friedrich Nietzsche',
     isbn: '9780140449235',
     publishedYear: 1886,
+    totalCopies: 5,
     genre: 'Philosophy',
   },
   {
@@ -101,6 +110,7 @@ const books = [
     author: 'Carl Sagan',
     isbn: '9780345539434',
     publishedYear: 1980,
+    totalCopies: 5,
     genre: 'Science',
   },
   {
@@ -108,6 +118,7 @@ const books = [
     author: 'Stephen Hawking',
     isbn: '9780553380163',
     publishedYear: 1988,
+    totalCopies: 5,
     genre: 'Science',
   },
   {
@@ -115,6 +126,7 @@ const books = [
     author: 'Richard Dawkins',
     isbn: '9780198788607',
     publishedYear: 1976,
+    totalCopies: 5,
     genre: 'Science',
   },
   {
@@ -122,6 +134,7 @@ const books = [
     author: 'Siddhartha Mukherjee',
     isbn: '9781476733500',
     publishedYear: 2016,
+    totalCopies: 5,
     genre: 'Science',
   },
   {
@@ -129,6 +142,7 @@ const books = [
     author: 'Yuval Noah Harari',
     isbn: '9780062316097',
     publishedYear: 2011,
+    totalCopies: 5,
     genre: 'History',
   },
   {
@@ -136,6 +150,7 @@ const books = [
     author: 'Jared Diamond',
     isbn: '9780393317558',
     publishedYear: 1997,
+    totalCopies: 5,
     genre: 'History',
   },
 ];
@@ -167,6 +182,7 @@ async function main() {
         title: book.title,
         author: book.author,
         publishedYear: book.publishedYear,
+        totalCopies: book.totalCopies,
         genreId,
       },
       create: {
@@ -174,6 +190,7 @@ async function main() {
         author: book.author,
         isbn: book.isbn,
         publishedYear: book.publishedYear,
+        totalCopies: book.totalCopies,
         genreId,
       },
     });

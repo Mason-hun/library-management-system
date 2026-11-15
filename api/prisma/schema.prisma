@@ -38,6 +38,7 @@ model Book {
   publishedYear Int?
   genreId       Int
   genre         Genre    @relation(fields: [genreId], references: [id], onDelete: Restrict)
+  totalCopies   Int      @default(5)
 
   @@index([genreId])
 }
