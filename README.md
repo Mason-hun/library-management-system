@@ -116,6 +116,8 @@ cp .env.example .env
 
 Set `DATABASE_URL` in `api/.env` to your PostgreSQL connection string. The committed `.env.example` contains placeholders only. Never commit real database credentials.
 
+Set `JWT_SECRET` to a securely generated random secret before starting the API. For example, generate one with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` and keep it only in `.env`. The API refuses to start without it.
+
 The Prisma configuration, seed script, and Prisma service load environment variables from `api/.env`; they also support the repository-root `.env` fallback used during development.
 
 ### 3. Install dependencies
@@ -138,6 +140,8 @@ npm run seed
 ```
 
 These commands validate the schema, generate the Prisma Client, apply committed migrations to the configured database, and insert the sample catalog data. Run migrations only against a database you intend to update.
+
+To create a testing LIBRARIAN account, set `LIBRARIAN_NAME`, `LIBRARIAN_EMAIL`, and `LIBRARIAN_PASSWORD` in your local `.env`, then run `npm run seed`. The seed script updates only that configured user and preserves the existing seeded genres and books. New registrations are PATRON accounts.
 
 ### 5. Run the NestJS application
 
@@ -172,3 +176,7 @@ npm run build
 - Keep real credentials in an untracked `.env` file.
 - Use `.env.example` as the safe configuration template.
 - Do not commit database URLs, passwords, generated build output, or `node_modules`.
+- Registration and login are available at `POST /auth/register` and `POST /auth/login`. Login returns a Bearer access token.
+- `POST /books`, `PATCH /books/:id`, and `DELETE /books/:id` require a LIBRARIAN token; book read routes and Genre routes are public.
+- `GET /books` accepts `genreId`, `search`, `page` (default `1`), and `limit` (default `10`, maximum `100`). It returns a JSON array, including an empty array when no books match.
+- Week 2 request examples are in [`api/docs/postman_collection.json`](api/docs/postman_collection.json). Import it into Postman and set `baseUrl` and `jwt` as needed.

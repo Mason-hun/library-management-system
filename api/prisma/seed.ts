@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 import path from 'node:path';
+import bcrypt from 'bcrypt';
 import { PrismaPg } from '@prisma/adapter-pg';
 import { PrismaClient } from '../src/generated/prisma/client.js';
 
@@ -196,6 +197,52 @@ async function main() {
     });
   }
   console.log(`Seeded ${books.length} books with one-to-many genre relations.`);
+
+  const librarianName = process.env.LIBRARIAN_NAME;
+  const librarianEmail = process.env.LIBRARIAN_EMAIL;
+  const librarianPassword = process.env.LIBRARIAN_PASSWORD;
+  const librarianConfig = [
+    librarianName,
+    librarianEmail,
+    librarianPassword,
+  ];
+
+  if (librarianConfig.some(Boolean) && librarianConfig.some((value) => !value)) {
+    throw new Error(
+      'Set LIBRARIAN_NAME, LIBRARIAN_EMAIL, and LIBRARIAN_PASSWORD together',
+    );
+  }
+
+  if (librarianName && librarianEmail && librarianPassword) {
+    if (
+      librarianPassword.length < 8 ||
+      Buffer.byteLength(librarianPassword, 'utf8') > 72
+    ) {
+      throw new Error(
+        'LIBRARIAN_PASSWORD must be at least 8 characters and at most 72 bytes',
+      );
+    }
+
+    await prisma.user.upsert({
+      where: { email: librarianEmail.trim().toLowerCase() },
+      update: {
+        name: librarianName.trim(),
+        password: await bcrypt.hash(librarianPassword, 12),
+        role: 'LIBRARIAN',
+      },
+      create: {
+        name: librarianName.trim(),
+        email: librarianEmail.trim().toLowerCase(),
+        password: await bcrypt.hash(librarianPassword, 12),
+        role: 'LIBRARIAN',
+      },
+    });
+    console.log('Seeded configured LIBRARIAN account.');
+  } else {
+    console.log(
+      'Skipped LIBRARIAN account; configure LIBRARIAN_NAME, LIBRARIAN_EMAIL, and LIBRARIAN_PASSWORD to create one.',
+    );
+  }
 }
 
 main()
