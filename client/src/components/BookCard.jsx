@@ -1,6 +1,21 @@
 import { Link } from 'react-router-dom'
+import { useState } from 'react'
+import { useReadingList } from '../context/ReadingListContext.jsx'
 
 function BookCard({ book }) {
+  const { readingList, addBook } = useReadingList()
+  const [feedback, setFeedback] = useState('')
+
+  const handleAddBook = () => {
+    if (readingList.some((savedBook) => savedBook.id === book.id)) {
+      setFeedback('This book is already in your reading list.')
+      return
+    }
+
+    addBook(book)
+    setFeedback('Book added to your reading list.')
+  }
+
   return (
     <article className="book-card">
       <h2 className="book-card__title">
@@ -28,6 +43,14 @@ function BookCard({ book }) {
           <dd>{book.totalCopies}</dd>
         </div>
       </dl>
+      <button className="reading-list-button" type="button" onClick={handleAddBook}>
+        Add to Reading List
+      </button>
+      {feedback && (
+        <p className="reading-list-feedback" role="status">
+          {feedback}
+        </p>
+      )}
     </article>
   )
 }

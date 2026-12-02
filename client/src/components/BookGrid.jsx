@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
+import { publicApi } from '../api/apiClient.js'
 import BookCard from './BookCard.jsx'
 
 function BookGrid({ genreId, search }) {
@@ -17,8 +18,8 @@ function BookGrid({ genreId, search }) {
       params.search = search
     }
 
-    axios
-      .get(`${import.meta.env.VITE_API_URL}/books`, {
+    publicApi
+      .get('/books', {
         params,
         signal: controller.signal,
       })

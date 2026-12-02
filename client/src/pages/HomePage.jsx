@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
+import { publicApi } from '../api/apiClient.js'
 import BookGrid from '../components/BookGrid.jsx'
 import SearchBar from '../components/SearchBar.jsx'
 import '../App.css'
@@ -12,8 +13,8 @@ function HomePage() {
   useEffect(() => {
     const controller = new AbortController()
 
-    axios
-      .get(`${import.meta.env.VITE_API_URL}/genres`, {
+    publicApi
+      .get('/genres', {
         signal: controller.signal,
       })
       .then(({ data }) => {

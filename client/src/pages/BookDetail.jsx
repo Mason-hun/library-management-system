@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { Link, useParams } from 'react-router-dom'
+import { publicApi } from '../api/apiClient.js'
 
 function BookDetail() {
   const { id } = useParams()
@@ -9,8 +10,8 @@ function BookDetail() {
   useEffect(() => {
     const controller = new AbortController()
 
-    axios
-      .get(`${import.meta.env.VITE_API_URL}/books/${id}`, {
+    publicApi
+      .get(`/books/${id}`, {
         signal: controller.signal,
       })
       .then(({ data }) => {
