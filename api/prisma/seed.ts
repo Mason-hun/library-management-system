@@ -21,15 +21,18 @@ const genres = [
   },
   {
     name: 'Science',
-    description: 'Books exploring scientific knowledge, astronomy, and discovery.',
+    description:
+      'Books exploring scientific knowledge, astronomy, and discovery.',
   },
   {
     name: 'Philosophy',
-    description: 'Works exploring fundamental questions about existence, ethics, and knowledge.',
+    description:
+      'Works exploring fundamental questions about existence, ethics, and knowledge.',
   },
   {
     name: 'History',
-    description: 'Chronicles documenting world events, civilizations, and historical analyses.',
+    description:
+      'Chronicles documenting world events, civilizations, and historical analyses.',
   },
 ];
 
@@ -156,6 +159,36 @@ const books = [
   },
 ];
 
+const spaces = [
+  {
+    name: 'Quiet Study Room',
+    location: 'Library, Level 1',
+    capacity: 4,
+    description: 'Quiet study room for individual study.',
+    isAvailable: true,
+  },
+  {
+    name: 'Group Study Room',
+    location: 'Library, Level 2',
+    capacity: 10,
+    description: 'Study room for group work.',
+    isAvailable: true,
+  },
+  {
+    name: 'Reading Area',
+    location: 'Library, Ground Floor',
+    capacity: 20,
+    description: 'Shared area for reading and study.',
+    isAvailable: true,
+  },
+] satisfies Array<{
+  name: string;
+  location: string;
+  capacity: number;
+  description: string;
+  isAvailable: boolean;
+}>;
+
 async function main() {
   console.log('Seeding genres...');
   const genreMap = new Map<string, number>();
@@ -198,16 +231,38 @@ async function main() {
   }
   console.log(`Seeded ${books.length} books with one-to-many genre relations.`);
 
+  console.log('Seeding study spaces...');
+  for (const space of spaces) {
+    const existing = await prisma.space.findFirst({
+      where: { name: space.name, location: space.location },
+      select: { id: true },
+    });
+
+    if (existing) {
+      await prisma.space.update({
+        where: { id: existing.id },
+        data: {
+          name: space.name,
+          location: space.location,
+          capacity: space.capacity,
+          description: space.description,
+        },
+      });
+    } else {
+      await prisma.space.create({ data: space });
+    }
+  }
+  console.log(`Seeded ${spaces.length} study spaces.`);
+
   const librarianName = process.env.LIBRARIAN_NAME;
   const librarianEmail = process.env.LIBRARIAN_EMAIL;
   const librarianPassword = process.env.LIBRARIAN_PASSWORD;
-  const librarianConfig = [
-    librarianName,
-    librarianEmail,
-    librarianPassword,
-  ];
+  const librarianConfig = [librarianName, librarianEmail, librarianPassword];
 
-  if (librarianConfig.some(Boolean) && librarianConfig.some((value) => !value)) {
+  if (
+    librarianConfig.some(Boolean) &&
+    librarianConfig.some((value) => !value)
+  ) {
     throw new Error(
       'Set LIBRARIAN_NAME, LIBRARIAN_EMAIL, and LIBRARIAN_PASSWORD together',
     );

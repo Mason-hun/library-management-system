@@ -13,7 +13,10 @@ export class PrismaService
       connectionString: process.env.DATABASE_URL,
     });
 
-    super({ adapter });
+    super({
+      adapter,
+      transactionOptions: { maxWait: 10_000 },
+    });
   }
 
   async onModuleInit() {
